@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hvac-fdd"
+version = "0.1.0"
+description = "Building HVAC fault detection and diagnostics (FDD) for facilities technicians on synthetic BAS trend logs: air handler and rooftop unit rules modeled on NIST APAR (Air handler Performance Assessment Rules) for simultaneous heating and cooling, economizer faults, mixed air temperature bounds, supply air temperature off setpoint, after-hours fan runtime, short cycling, sensor flatline, sensor drift against peers and data gaps, with persistence thresholds, estimated wasted kWh, therms and cost without double counting, and a review queue of likely causes to check. Estimates, not guaranteed savings."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "chasebuilds" }]
+keywords = ["hvac", "fault-detection", "fdd", "building-automation", "bas", "air-handler", "economizer", "energy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Manufacturing",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/chasebuilds/hvac-fdd"
+
+[project.scripts]
+hvac-fdd = "hvac_fdd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

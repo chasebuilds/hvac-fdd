@@ -1,0 +1,97 @@
+hvac-fdd report, Synthetic Office Park (fictional), hvac-fdd 0.1.0
+
+Units: 6 (4 air handlers, 2 rooftop units), 140 days from 2026-02-09 to 2026-06-28.
+Samples kept: 80,234 of 80,616 expected 15-minute samples (382 missing); 6 rows had a data-quality error and were left out.
+Findings to review: 13 on 6 units; fault hours (unit-hours with at least one finding): 1,661.75.
+Estimated cost, deduplicated: $956.11 (6,593 kWh and 81 therms). Sum of findings $974.11, overlap removed $18.00 over 12.50 unit-hours. Estimates, not guaranteed savings.
+
+The headline does not add findings that overlap in time on one unit: for each unit and 15-minute interval it keeps the largest electricity estimate and the largest gas estimate among the findings active then. The overlap removed is shown on its own.
+
+Stories found
+- AHU-4 (Floor 4 operations room): fan running outside scheduled hours (HV006), first seen 2026-04-13 00:00 -04:00. From then on it shows on 55 of the 60 days the fan ran (92%). Estimated 4,920 kWh and 0 therms, $660.30 at the rates file, before overlap is removed. schedule.csv changes the hours for AHU-4 from 2026-04-13 to Mon-Fri 06:00-18:00 (before: Mon-Fri 00:00-24:00); running outside the new hours starts the same day. Likely causes to check: a schedule change that was never loaded in the BAS; an operator override left in hand; night setback or low limit setpoints set too close to occupied setpoints.
+- AHU-2 (Floor 2 offices): economizer open when it should be at minimum (HV003), first seen 2026-03-17 05:15 -04:00. From then on it shows on 45 of the 74 days the fan ran (61%). Estimated 477 kWh and 59 therms, $127.99 at the rates file, before overlap is removed. In cold hours (outdoor air below 45 F, fan running) the outdoor air damper averaged 38% before 2026-03-17 and 51% from then on, and the heating valve 0% and 9%. Also on AHU-2 from the same week: HV002 economizer should be open but is not (first seen 2026-03-17 14:00 -04:00, on 41 days). Likely causes to check: outdoor air damper stuck partly open or its linkage slipped; minimum outdoor air position set higher than the design; economizer changeover setpoint or outdoor air sensor reading wrong.
+- RTU-2 (Training rooms): compressor short cycling (HV007), first seen 2026-06-04 11:30 -04:00. From then on it shows on 14 of the 17 days the fan ran (82%). Estimated 112 kWh and 0 therms, $15.90 at the rates file, before overlap is removed. Starts reached 11 in a rolling hour; outdoor air averaged 86.7 F in the flagged intervals and 56.8 F in the unit's other running hours. Likely causes to check: thermostat or staging differential set too narrow; unit oversized for the load at part load; low refrigerant charge or a pressure switch tripping.
+- AHU-3 (Floor 3 offices): sensor drift against peer units (HV009, return air temp), first seen 2026-04-22 06:30 -04:00. From then on it shows on 34 of the 48 days the fan ran (71%). Its offset from the peer median was -1.2 F over the first 14 days with data and 2.0 F over the last 7, a trend of about 0.8 F per 30 days. Likely causes to check: sensor drifting out of calibration; sensor moved, or a damaged or loose wire; a real change in the space served, worth checking against a reference.
+
+Units
+Unit   Type  Serves                   Findings  Fault hours  Est. kWh  Est. therms  Est. cost
+AHU-4  AHU   Floor 4 operations room  1         447.00       4,920     0            $660.30
+AHU-2  AHU   Floor 2 offices          3         621.00       1,443     59           $242.39
+AHU-1  AHU   Floor 1 offices          6         72.50        117       22           $37.52
+RTU-2  RTU   Training rooms           1         105.50       112       0            $15.90
+AHU-3  AHU   Floor 3 offices          1         388.75       0         0            $0.00
+RTU-1  RTU   Lobby and atrium         1         27.00        0         0            $0.00
+
+Review queue (sorted by estimated cost)
+#   Unit   Rule   Point            Episodes  Hours   First seen               Last seen                Est. kWh  Est. therms  Est. cost
+1   AHU-4  HV006  -                65        447.00  2026-04-13 00:00 -04:00  2026-06-27 00:00 -04:00  4,920     0            $660.30
+2   AHU-2  HV003  -                46        360.25  2026-03-17 05:15 -04:00  2026-06-26 18:00 -04:00  477       59           $127.99
+3   AHU-2  HV002  -                41        260.75  2026-03-17 14:00 -04:00  2026-06-02 07:15 -04:00  967       0            $114.40
+4   AHU-1  HV001  -                4         13.25   2026-04-07 07:00 -04:00  2026-04-14 10:15 -04:00  117       22           $37.36
+5   RTU-2  HV007  -                14        105.50  2026-06-04 11:30 -04:00  2026-06-26 18:45 -04:00  112       0            $15.90
+6   AHU-1  HV003  -                4         12.50   2026-04-07 07:00 -04:00  2026-04-14 10:00 -04:00  0         12           $12.40
+7   AHU-1  HV002  -                2         5.00    2026-04-07 07:00 -04:00  2026-04-14 09:15 -04:00  24        0            $2.89
+8   AHU-1  HV005  -                4         11.00   2026-04-07 07:00 -04:00  2026-04-14 09:45 -04:00  24        0            $2.87
+9   AHU-3  HV009  return air temp  3         388.75  2026-04-22 06:30 -04:00  2026-06-26 18:00 -04:00  0         0            not estimated
+10  AHU-1  HV008  mixed air temp   1         52.75   2026-05-12 10:15 -04:00  2026-05-14 14:45 -04:00  0         0            not estimated
+11  RTU-1  HV010  -                1         27.00   2026-05-04 08:00 -04:00  2026-05-05 10:45 -04:00  0         0            not estimated
+12  AHU-2  HV005  -                2         13.50   2026-06-24 12:00 -04:00  2026-06-26 18:00 -04:00  0         0            $0.00
+13  AHU-1  HV010  -                1         6.50    2026-03-24 13:00 -04:00  2026-03-24 19:15 -04:00  0         0            not estimated
+
+Likely causes to check
+1. AHU-4, HV006 Fan running outside scheduled hours: fan running outside scheduled hours (after a 120-minute early start and a 30-minute run-on allowance), 65 episodes. Check: a schedule change that was never loaded in the BAS; an operator override left in hand; night setback or low limit setpoints set too close to occupied setpoints.
+2. AHU-2, HV003 Economizer open when it should be at minimum: outdoor air damper more than 15 points above its minimum while heating, or while cooling with outdoor air warmer than return air or above 65 F, 46 episodes. Check: outdoor air damper stuck partly open or its linkage slipped; minimum outdoor air position set higher than the design; economizer changeover setpoint or outdoor air sensor reading wrong.
+3. AHU-2, HV002 Economizer should be open but is not: mechanical cooling running with outdoor air below 65 F and cooler than return air, damper under 80% open, 41 episodes. Check: outdoor air damper actuator or linkage stuck; economizer disabled or its changeover setpoint set too low; outdoor air temperature sensor reading high.
+4. AHU-1, HV001 Simultaneous heating and cooling: heating and cooling both on (each valve or stage above 5%) for at least 60 minutes, 4 episodes. Check: heating and cooling control loops overlap with no deadband; a valve that leaks by or an actuator that does not close fully; a supply air setpoint changed by hand while the other loop is still active.
+5. RTU-2, HV007 Compressor short cycling: more than 4 compressor starts in a rolling hour for at least 90 minutes, up to 11 starts an hour, 14 episodes. Check: thermostat or staging differential set too narrow; unit oversized for the load at part load; low refrigerant charge or a pressure switch tripping.
+6. AHU-1, HV003 Economizer open when it should be at minimum: outdoor air damper more than 15 points above its minimum while heating, or while cooling with outdoor air warmer than return air or above 65 F, 4 episodes. Check: outdoor air damper stuck partly open or its linkage slipped; minimum outdoor air position set higher than the design; economizer changeover setpoint or outdoor air sensor reading wrong.
+7. AHU-1, HV002 Economizer should be open but is not: mechanical cooling running with outdoor air below 65 F and cooler than return air, damper under 80% open, 2 episodes. Check: outdoor air damper actuator or linkage stuck; economizer disabled or its changeover setpoint set too low; outdoor air temperature sensor reading high.
+8. AHU-1, HV005 Supply air temperature persistently off setpoint: supply air more than 3 F from its setpoint for at least 120 minutes, 4 episodes. Check: control loop poorly tuned or valve actuator failed; coil capacity short on extreme days, or a coil or strainer fouled; chilled or hot water supply temperature not what the sequence expects.
+9. AHU-3 return air temp, HV009 Sensor drift against peer units: return air offset from the peer median moved from -1.2 F to 2.0 F, beyond 2.0 F for at least 5 days with data, 3 episodes. Check: sensor drifting out of calibration; sensor moved, or a damaged or loose wire; a real change in the space served, worth checking against a reference.
+10. AHU-1 mixed air temp, HV008 Sensor flatline: mixed air temp held at 71.9 F for at least 6 hours, 1 episode. Check: sensor failed or disconnected with the last value held; BAS point overridden to a fixed value; controller or trend collection stuck.
+11. RTU-1, HV010 Trend data gap: 27.0 hours of trend missing in gaps of at least 60 minutes, 1 episode. Check: controller or network offline; trend log full or collection paused; BAS server restarted or the export window missed.
+12. AHU-2, HV005 Supply air temperature persistently off setpoint: supply air more than 3 F from its setpoint for at least 120 minutes, 2 episodes. Check: control loop poorly tuned or valve actuator failed; coil capacity short on extreme days, or a coil or strainer fouled; chilled or hot water supply temperature not what the sequence expects.
+13. AHU-1, HV010 Trend data gap: 6.5 hours of trend missing in gaps of at least 60 minutes, 1 episode. Check: controller or network offline; trend log full or collection paused; BAS server restarted or the export window missed.
+
+Rules (modeled on NIST APAR, not APAR itself)
+Rule   Title                                                    Findings
+HV001  Simultaneous heating and cooling                         1
+HV002  Economizer should be open but is not                     2
+HV003  Economizer open when it should be at minimum             2
+HV004  Mixed air temperature outside outdoor and return bounds  0
+HV005  Supply air temperature persistently off setpoint         2
+HV006  Fan running outside scheduled hours                      1
+HV007  Compressor short cycling                                 1
+HV008  Sensor flatline                                          1
+HV009  Sensor drift against peer units                          1
+HV010  Trend data gap                                           2
+
+Data quality
+Rule   Title                                                                                                                           Rows
+DQ001  Unreadable timestamp (not ISO 8601 with a UTC offset, or not on a 15-minute step)                                               2
+DQ002  Unreadable value (not a number, a status other than 0 or 1, a percent outside 0 to 100, or a temperature outside -40 to 150 F)  2
+DQ003  Duplicate timestamp (the same instant twice; the later row)                                                                     2
+- trends/AHU-1.csv line 2503, DQ003: duplicate timestamp 2026-03-07T02:15-05:00
+- trends/AHU-1.csv line 9004, DQ003: duplicate timestamp 2026-05-14T08:45-04:00
+- trends/AHU-3.csv line 1205, DQ002: sat 999.9 F is outside -40 to 150 F (a sensor error code?)
+- trends/AHU-3.csv line 7413, DQ002: sat 999.9 F is outside -40 to 150 F (a sensor error code?)
+- trends/RTU-2.csv line 4023, DQ001: unreadable timestamp '2026-04-31T10:00-04:00'
+- trends/RTU-2.csv line 4024, DQ001: unreadable timestamp '04/02/2026 10:15'
+
+Estimate assumptions
+- Sensible heat only: 1.08 Btu/h per cfm per degree F (standard air); no humidity or latent load.
+- Airflow is the design cfm in units.csv times fan speed (100% when a unit has no speed point); fan power is the nameplate kW times the cube of speed.
+- Coil output is proportional to valve position (or stage over two stages): the heating capacity in MBH and the cooling capacity in tons.
+- Gas is heat over the heating efficiency in units.csv, at 100,000 Btu a therm; electricity for cooling is tons times the kW per ton in units.csv.
+- In a flagged 15-minute interval, each compressor start beyond a quarter of the hourly limit costs a fixed start_loss_kwh from the policy.
+- Cost uses the rates.csv row in effect on each interval's local date; no demand charges.
+- Each finding's cost is rounded half up to the cent once; overlap is removed before the headline.
+
+Limits
+- Estimates are sized for review, not measured; a real saving needs metering or a measurement and verification plan.
+- Rules read only trended points: a sensor that reads wrong can raise or hide a finding, which is why the sensor findings (HV004, HV008, HV009) are worth clearing first.
+- The schedule file is taken as the intended hours; a holiday or event that is not in it shows up as after-hours running.
+- Sensor drift compares a unit with its peers; when the peers move together it cannot be seen, and it says which unit moved against the others, not which reading is right.
+- Data gaps are reported, never filled; rules skip missing samples and a persistence run bridges at most one missing sample.
+
+All data is synthetic: Synthetic Office Park (fictional) and its units are invented. This is a review queue for a facilities technician: each finding lists likely causes to check, not a conclusion about equipment or anyone who runs it. Rules are modeled on NIST APAR (Air handler Performance Assessment Rules); this is not APAR and makes no compliance claim. Energy and cost figures are estimates, not guaranteed savings. Thresholds are local policy examples.

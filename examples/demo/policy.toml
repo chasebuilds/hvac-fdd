@@ -1,0 +1,45 @@
+# hvac-fdd policy. Every value is a local example to tune, not a standard.
+name = "Example policy (local thresholds, not a standard)"
+
+[thresholds]
+settle_minutes = 30            # ignore this long after a fan start
+valve_open_pct = 5             # HV001: both valves above this
+econ_high_limit_f = 65         # HV002/HV003: economizer allowed below this outdoor air temp
+econ_delta_f = 2               # outdoor air must be this much cooler (or warmer) than return
+econ_cooling_valve_pct = 10    # HV002: mechanical cooling running above this
+econ_open_pct = 80             # HV002: damper should be at least this open
+excess_damper_pct = 15         # HV003: damper above minimum outdoor air plus this
+heating_valve_pct = 10         # HV003: heating running above this
+mat_min_spread_f = 6           # HV004: only when outdoor and return differ by this much
+mat_tolerance_f = 2.5          # HV004: allowed reading outside the bounds
+sat_tolerance_f = 3            # HV005: allowed distance from setpoint
+warmup_minutes = 120           # HV006: early start allowed before scheduled hours
+cooldown_minutes = 30          # HV006: run-on allowed after scheduled hours
+max_starts_per_hour = 4        # HV007: compressor starts in any rolling hour
+flatline_points = ["oat", "rat", "mat", "sat"]
+drift_baseline_days = 14       # HV009: first days that set each unit's normal offset
+drift_window_days = 7          # HV009: rolling window of daily offsets
+drift_limit_f = 2.0            # HV009: change in offset from the peer median
+drift_min_days = 5             # HV009: flagged days in a row
+drift_min_samples = 8          # HV009: matched samples for a day to count
+gap_minutes = 60               # HV010: missing trend time to report
+
+[min_minutes]                  # persistence: shortest episode that becomes a finding
+HV001 = 60
+HV002 = 60
+HV003 = 60
+HV004 = 60
+HV005 = 120
+HV006 = 60
+HV007 = 90
+HV008 = 360
+
+[estimates]
+sensible_factor = 1.08         # Btu/h per cfm per degree F, standard air
+start_loss_kwh = 0.25          # electricity lost per compressor start above the limit
+therm_btu = 100000
+
+[story]
+min_days = 5                   # a story needs this many days with the finding
+quiet_days = 14                # and must start after this many days of the trend
+cold_f = 45                    # cold hours for the before and after comparison

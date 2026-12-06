@@ -1,0 +1,7 @@
+unit,type,serves,airflow_cfm,fan_kw,cooling_tons,cooling_kw_per_ton,heating_mbh,heating_efficiency,min_oa_pct,peer_group
+AHU-1,AHU,Floor 1 offices,14000,15,40,0.9,560,0.82,20,office-tower
+AHU-2,AHU,Floor 2 offices,14000,15,40,0.9,560,0.82,20,office-tower
+AHU-3,AHU,Floor 3 offices,12000,11,32,0.9,480,0.82,20,office-tower
+AHU-4,AHU,Floor 4 operations room,10000,7.5,28,0.9,400,0.82,20,office-tower
+RTU-1,RTU,Lobby and atrium,4000,3,10,1.25,200,0.8,15,
+RTU-2,RTU,Training rooms,3200,2.2,8,1.25,160,0.8,15,
